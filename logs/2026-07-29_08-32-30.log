@@ -1,0 +1,137 @@
+2026-07-29T01:32:30.475175Z  INFO input_overlay_ws_lib: generated auth token: Dyra****
+2026-07-29T01:32:30.475234Z  INFO input_overlay_ws_lib: cpu affinity set: cores [0, 1] mask=0x3
+2026-07-29T01:32:30.478310Z  INFO input_overlay_ws_lib::services::windows::raw_input: raw_input: started (min_delta=0)
+2026-07-29T01:32:30.484834Z  INFO input_overlay_ws_lib::ws_server: ws server listening on ws://localhost:4455
+2026-07-29T01:46:01.102542Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:59466: no token
+2026-07-29T01:46:06.119719Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:59468: no token
+2026-07-29T01:46:11.127729Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:59469: no token
+2026-07-29T01:46:16.141727Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:60537: no token
+2026-07-29T01:46:21.146519Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:60538: no token
+2026-07-29T01:46:26.162457Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:60539: no token
+2026-07-29T01:46:31.170583Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61271: no token
+2026-07-29T01:46:33.482814Z  INFO input_overlay_ws_lib::ws_server: ws server listening on ws://localhost:4455
+2026-07-29T01:46:36.180377Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61272: no token
+2026-07-29T01:46:41.197026Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61273: no token
+2026-07-29T01:46:46.206582Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61274: no token
+2026-07-29T01:46:51.214294Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61469: no token
+2026-07-29T01:46:56.230765Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61471: no token
+2026-07-29T01:47:01.249388Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61472: no token
+2026-07-29T01:47:06.260937Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61473: no token
+2026-07-29T01:47:11.272312Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:60106: no token
+2026-07-29T01:47:16.282336Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:60107: no token
+2026-07-29T01:47:19.693569Z  INFO input_overlay_ws_lib::ws_server: ws server listening on ws://localhost:8000
+2026-07-29T01:48:48.459646Z  INFO input_overlay_ws_lib::ws_server: ws server listening on ws://localhost:3000
+2026-07-29T01:48:48.573996Z  INFO input_overlay_ws_lib::services::http_server: http: listening on http://localhost:4456
+2026-07-29T01:49:32.188566Z  INFO input_overlay_ws_lib::ws_server: ws server listening on ws://localhost:4456
+2026-07-29T01:49:51.097941Z  INFO input_overlay_ws_lib::services::analog: analog: no compatible keyboards found (filter="auto")
+2026-07-29T01:49:52.444317Z  WARN input_overlay_ws_lib::ws_server: ws handshake failed from [::1]:57662: WebSocket protocol error: Handshake not finished
+2026-07-29T01:50:35.658214Z  INFO input_overlay_ws_lib::ws_server: ws server listening on ws://localhost:4455
+2026-07-29T01:50:37.715729Z  INFO input_overlay_ws_lib::services::http_server: http: server stopped
+2026-07-29T01:50:37.716879Z  INFO input_overlay_ws_lib::services::http_server: http: listening on http://localhost:4455
+2026-07-29T01:50:39.713736Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54113: no token
+2026-07-29T01:50:44.726855Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54114: no token
+2026-07-29T01:50:45.113924Z  WARN input_overlay_ws_lib::ws_server: ws handshake failed from [::1]:54112: WebSocket protocol error: Handshake not finished
+2026-07-29T01:50:49.732994Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54115: no token
+2026-07-29T01:50:54.737010Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54116: no token
+2026-07-29T01:50:59.751372Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54117: no token
+2026-07-29T01:51:04.755731Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62217: no token
+2026-07-29T01:51:09.021068Z  INFO input_overlay_ws_lib::ws_server: ws server listening on ws://localhost:4456
+2026-07-29T01:51:11.931681Z  INFO input_overlay_ws_lib::services::http_server: http: server stopped
+2026-07-29T01:51:11.932936Z  INFO input_overlay_ws_lib::services::http_server: http: listening on http://localhost:4456
+2026-07-29T01:51:22.130864Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62851: no token
+2026-07-29T01:51:27.150560Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62852: no token
+2026-07-29T01:51:32.166571Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62853: no token
+2026-07-29T01:51:37.182366Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62854: no token
+2026-07-29T01:51:42.192441Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:51987: no token
+2026-07-29T01:51:47.201387Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:51129: no token
+2026-07-29T01:51:52.208841Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:51130: no token
+2026-07-29T01:51:57.226479Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:51131: no token
+2026-07-29T01:52:02.234274Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:51132: no token
+2026-07-29T01:52:07.245584Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:63816: no token
+2026-07-29T01:52:12.260225Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61133: no token
+2026-07-29T01:52:17.269525Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61134: no token
+2026-07-29T01:52:22.274420Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61135: no token
+2026-07-29T01:52:27.279328Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61136: no token
+2026-07-29T01:52:32.294631Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61137: no token
+2026-07-29T01:52:37.304308Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61138: no token
+2026-07-29T01:52:42.313323Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:63209: no token
+2026-07-29T01:52:47.330332Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:63210: no token
+2026-07-29T01:52:52.337875Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:50528: no token
+2026-07-29T01:52:57.351910Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:53177: no token
+2026-07-29T01:53:02.369752Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:53178: no token
+2026-07-29T01:53:07.386718Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:53179: no token
+2026-07-29T01:53:12.399212Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:53180: no token
+2026-07-29T01:53:17.405538Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:53181: no token
+2026-07-29T01:53:22.410021Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62128: no token
+2026-07-29T01:53:27.428980Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62129: no token
+2026-07-29T01:53:32.438902Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62417: no token
+2026-07-29T01:53:37.170951Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62416: no token
+2026-07-29T01:53:37.444118Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:65221: no token
+2026-07-29T01:53:42.178060Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:58251: no token
+2026-07-29T01:53:42.457329Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:58252: no token
+2026-07-29T01:53:47.185517Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:59129: no token
+2026-07-29T01:53:47.470029Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:59130: no token
+2026-07-29T01:53:52.192092Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:58685: no token
+2026-07-29T01:53:52.488407Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:58686: no token
+2026-07-29T01:53:57.199269Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61003: no token
+2026-07-29T01:53:57.502993Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61004: no token
+2026-07-29T01:54:02.374125Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54259: no token
+2026-07-29T01:54:02.507433Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54260: no token
+2026-07-29T01:54:07.517963Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54261: no token
+2026-07-29T01:54:08.379104Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61368: no token
+2026-07-29T01:54:12.526700Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61369: no token
+2026-07-29T01:54:14.375796Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:64481: no token
+2026-07-29T01:54:15.269012Z  INFO input_overlay_ws_lib::ws_server: client authenticated from [::1]:64483
+2026-07-29T01:54:20.374344Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:55996: no token
+2026-07-29T01:54:26.386026Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54053: no token
+2026-07-29T01:54:32.380556Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:52472: no token
+2026-07-29T01:54:38.382001Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:55942: no token
+2026-07-29T01:54:44.374175Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:64216: no token
+2026-07-29T01:54:49.382003Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62296: no token
+2026-07-29T01:54:55.374171Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:64873: no token
+2026-07-29T01:55:01.388703Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62092: no token
+2026-07-29T01:55:07.388254Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:58721: no token
+2026-07-29T01:55:13.386991Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:56477: no token
+2026-07-29T01:55:19.382518Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:57791: no token
+2026-07-29T01:55:25.383601Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61204: no token
+2026-07-29T01:55:31.379902Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:55385: no token
+2026-07-29T01:55:37.378951Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:64057: no token
+2026-07-29T01:55:43.383269Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61604: no token
+2026-07-29T01:55:49.376161Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:59292: no token
+2026-07-29T01:55:55.389378Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62216: no token
+2026-07-29T01:56:01.391565Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:56961: no token
+2026-07-29T01:56:07.385725Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54717: no token
+2026-07-29T01:56:13.387243Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62736: no token
+2026-07-29T01:56:19.377745Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61491: no token
+2026-07-29T01:56:25.378048Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:65262: no token
+2026-07-29T01:56:30.397332Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:51803: no token
+2026-07-29T01:56:36.390381Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:51751: no token
+2026-07-29T01:56:42.384701Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:53032: no token
+2026-07-29T01:56:48.392371Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:61928: no token
+2026-07-29T01:56:54.390283Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:57957: no token
+2026-07-29T01:57:00.385717Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:56236: no token
+2026-07-29T01:57:06.391484Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:60405: no token
+2026-07-29T01:57:12.392736Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62120: no token
+2026-07-29T01:57:17.010505Z  INFO input_overlay_ws_lib::ws_server: client disconnected: [::1]:64483
+2026-07-29T01:57:18.383376Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:64198: no token
+2026-07-29T01:57:18.720808Z  INFO input_overlay_ws_lib::ws_server: client authenticated from [::1]:64199
+2026-07-29T01:57:24.387741Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54309: no token
+2026-07-29T01:57:30.391415Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:54666: no token
+2026-07-29T01:57:36.397196Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:59338: no token
+2026-07-29T01:57:42.395006Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:64455: no token
+2026-07-29T01:57:48.395535Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:62184: no token
+2026-07-29T01:57:54.383194Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:56863: no token
+2026-07-29T01:57:59.404595Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:53753: no token
+2026-07-29T01:58:05.389999Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:65199: no token
+2026-07-29T01:58:11.386598Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:58386: no token
+2026-07-29T01:58:17.383271Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:53753: no token
+2026-07-29T01:58:23.388584Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:52458: no token
+2026-07-29T01:58:29.388848Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:56884: no token
+2026-07-29T01:58:35.386328Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:60094: no token
+2026-07-29T01:58:40.393427Z  WARN input_overlay_ws_lib::ws_server: auth rejected from [::1]:52508: no token
+2026-07-29T01:58:59.640266Z  INFO input_overlay_ws_lib::ws_server: client authenticated from [::1]:62022
+2026-07-29T01:59:42.463156Z  INFO input_overlay_ws_lib::ws_server: client disconnected: [::1]:62022
+2026-07-29T02:02:28.551348Z  INFO input_overlay_ws_lib::ws_server: client authenticated from [::1]:56618
+2026-07-29T02:07:07.222741Z  INFO input_overlay_ws_lib::ws_server: client disconnected: [::1]:56618
+2026-07-29T02:07:14.141065Z  INFO input_overlay_ws_lib::ws_server: client disconnected: [::1]:64199
+2026-07-29T02:17:58.280807Z  INFO input_overlay_ws_lib: shutting down

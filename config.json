@@ -1,0 +1,19 @@
+{
+  "host": "localhost",
+  "port": 4456,
+  "auth_token": "Dyraay9huAxHIC7ZVQcL0ZM7BoeG4euT",
+  "key_whitelist": [],
+  "raw_mouse_min_delta": 0,
+  "send_mouse_move": true,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "analog_keyboard": "auto",
+  "http_enabled": true,
+  "http_port": 4456,
+  "linux_evdev_keyboard_device": "",
+  "linux_raw_mouse_device": "",
+  "dismissed_update_versions": [],
+  "theme": "dark"
+}

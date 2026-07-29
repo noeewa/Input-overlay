@@ -1,0 +1,17 @@
+{
+  "name": "input-overlay-reader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local companion app: reads real OS keyboard/mouse input and pushes it to the overlay HTML via WebSocket.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.4",
+    "ws": "^8.16.0"
+  },
+  "trustedDependencies": [
+    "uiohook-napi"
+  ]
+}
