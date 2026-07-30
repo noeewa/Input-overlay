@@ -15,5 +15,8 @@
   "linux_evdev_keyboard_device": "",
   "linux_raw_mouse_device": "",
   "dismissed_update_versions": [],
-  "theme": "dark"
+  "theme": "dark",
+  "mousepad_image": "/assets/mousepad-bg.jpg",
+  "mousepad_position_x": 50,
+  "mousepad_position_y": 50
 }

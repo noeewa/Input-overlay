@@ -182,6 +182,41 @@
     </div>
   </div>
 
+  <div class="upload-card" style="margin-bottom:20px; background:#0008; border:1px solid var(--border); border-radius:6px; padding:14px;">
+    <div class="info-label" style="margin-bottom:10px;">Ganti Gambar Mousepad</div>
+    <input type="file" id="bg-file-input" accept="image/jpeg,image/png,image/webp" style="margin-bottom:10px; width:100%; color:var(--text);">
+    <img id="bg-preview" style="display:none; max-width:100%; max-height:100px; border-radius:4px; margin-bottom:10px;">
+    <div style="display:flex; gap:10px;">
+      <button id="btn-upload-bg" style="flex:1;" onclick="uploadBackground()">Upload Cepat</button>
+      <button id="btn-open-pos" style="flex:1;" onclick="openPositionModal()">Pratinjau & Atur Posisi</button>
+    </div>
+    <div id="upload-status" style="font-size:11px; color:#888; margin-top:6px;"></div>
+  </div>
+
+  <div id="pos-modal" style="display:none; position:fixed; inset:0; background:#000c; z-index:1000; align-items:center; justify-content:center;">
+    <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:20px; max-width:520px; width:90%; max-height:90vh; overflow-y:auto;">
+      <div class="info-label" style="margin-bottom:10px;">Atur Posisi di Dalam Mousepad (319 x 162 px)</div>
+      <div style="position:relative; width:319px; height:162px; overflow:hidden; border-radius:6px; border:1px solid var(--border); margin:0 auto 10px auto; background:#0008; cursor:grab;">
+        <img id="mp-preview-img" style="width:100%; height:100%; object-fit:cover; object-position:50% 25%; display:block; pointer-events:none; opacity:0.75; user-select:none;">
+      </div>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
+        <div style="flex:1;">
+          <div class="info-label" style="margin-bottom:6px;">Posisi X (%) <span id="mp-pos-x-val">50</span>%</div>
+          <input type="range" id="mp-pos-x" min="0" max="100" value="50" style="width:100%;" oninput="updatePositionPreview()">
+        </div>
+        <div style="flex:1;">
+          <div class="info-label" style="margin-bottom:6px;">Posisi Y (%) <span id="mp-pos-y-val">25</span>%</div>
+          <input type="range" id="mp-pos-y" min="0" max="100" value="25" style="width:100%;" oninput="updatePositionPreview()">
+        </div>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button style="flex:1;" onclick="closePositionModal()">Batal</button>
+        <button id="btn-upload-position" style="flex:1; border-color:var(--success); color:var(--success);" onclick="uploadBackgroundWithPosition(this)">Upload & Terapkan dengan Posisi</button>
+      </div>
+      <div id="upload-position-status" style="font-size:11px; color:#888; margin-top:6px; text-align:center;"></div>
+    </div>
+  </div>
+
   <div class="logs">
     <h3>Log Terbaru</h3>
     <pre id="log-output">Menunggu log...</pre>
@@ -203,7 +238,7 @@
 </div>
 
 <script>
-  const API_BASE = '';
+  const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:4456' : '';
   let pollTimer = null;
 
   function formatUptime(seconds) {
@@ -307,6 +342,132 @@
     }).catch(() => {
       alert('URL: http://localhost:4456/');
     });
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById("bg-file-input").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    const preview = document.getElementById("bg-preview");
+    if (!file) { preview.style.display = "none"; return; }
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  });
+
+  function openPositionModal() {
+    const file = document.getElementById("bg-file-input").files[0];
+    if (!file) {
+      const s = document.getElementById("upload-status");
+      s.textContent = "Pilih file gambar dulu.";
+      s.style.color = "#faa";
+      return;
+    }
+    const img = document.getElementById("mp-preview-img");
+    img.src = URL.createObjectURL(file);
+    document.getElementById("mp-pos-x").value = 50;
+    document.getElementById("mp-pos-y").value = 25;
+    updatePositionPreview();
+    document.getElementById("pos-modal").style.display = "flex";
+  }
+
+  function closePositionModal() {
+    document.getElementById("pos-modal").style.display = "none";
+  }
+
+  function updatePositionPreview() {
+    const x = document.getElementById("mp-pos-x").value;
+    const y = document.getElementById("mp-pos-y").value;
+    document.getElementById("mp-pos-x-val").textContent = x;
+    document.getElementById("mp-pos-y-val").textContent = y;
+    const img = document.getElementById("mp-preview-img");
+    img.style.objectPosition = `${x}% ${y}%`;
+  }
+
+  async function uploadBackground() {
+    const input = document.getElementById("bg-file-input");
+    const statusEl = document.getElementById("upload-status");
+    const btn = document.getElementById("btn-upload-bg");
+    const file = input.files[0];
+
+    if (!file) {
+      statusEl.textContent = "Pilih file gambar dulu.";
+      statusEl.style.color = "#faa";
+      return;
+    }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      statusEl.textContent = "Tipe file harus JPG, PNG, atau WEBP.";
+      statusEl.style.color = "#faa";
+      return;
+    }
+
+    btn.disabled = true;
+    statusEl.textContent = "Mengupload...";
+    statusEl.style.color = "#888";
+
+    try {
+      const dataBase64 = await fileToBase64(file);
+      const data = await api("/api/upload-background", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename: file.name, mimeType: file.type, dataBase64 }),
+      });
+      statusEl.textContent = "Berhasil diterapkan ke overlay: " + data.path;
+      statusEl.style.color = "#8ddce6";
+      await getLogs();
+    } catch (e) {
+      statusEl.textContent = "Gagal upload: " + e.message;
+      statusEl.style.color = "#f66";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function uploadBackgroundWithPosition(btn) {
+    const input = document.getElementById("bg-file-input");
+    const statusEl = document.getElementById("upload-position-status");
+    const file = input.files[0];
+    const posX = document.getElementById("mp-pos-x").value;
+    const posY = document.getElementById("mp-pos-y").value;
+
+    if (!file) {
+      statusEl.textContent = "Pilih file gambar dulu.";
+      statusEl.style.color = "#faa";
+      return;
+    }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      statusEl.textContent = "Tipe file harus JPG, PNG, atau WEBP.";
+      statusEl.style.color = "#faa";
+      return;
+    }
+
+    btn.disabled = true;
+    statusEl.textContent = "Mengupload...";
+    statusEl.style.color = "#888";
+
+    try {
+      const dataBase64 = await fileToBase64(file);
+      const data = await api("/api/upload-background", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename: file.name, mimeType: file.type, dataBase64, positionX: posX, positionY: posY }),
+      });
+      statusEl.textContent = `Berhasil: ${data.path} (posisi ${posX}% ${posY}%)`;
+      statusEl.style.color = "#8ddce6";
+      await getLogs();
+      setTimeout(closePositionModal, 1200);
+    } catch (e) {
+      statusEl.textContent = "Gagal upload: " + e.message;
+      statusEl.style.color = "#f66";
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   function poll() {

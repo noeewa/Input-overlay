@@ -41,6 +41,7 @@ const KEY_NAME_MAP = {
   [UiohookKey.Q]: "q",
   [UiohookKey.W]: "w",
   [UiohookKey.E]: "e",
+  [UiohookKey.R]: "r",
   [UiohookKey.A]: "a",
   [UiohookKey.S]: "s",
   [UiohookKey.D]: "d",
@@ -199,6 +200,16 @@ function setupInputHandlers() {
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
 
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
   // API: Status
   if (url.pathname === "/api/status" && req.method === "GET") {
     res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-cache" });
@@ -207,6 +218,9 @@ const server = http.createServer((req, res) => {
       clients: clients.size,
       uptime: process.uptime(),
       version: require("./package.json").version,
+      mousepad_image: config.mousepad_image || "/assets/mousepad-bg.jpg",
+      mousepad_position_x: config.mousepad_position_x,
+      mousepad_position_y: config.mousepad_position_y,
     }));
     return;
   }
@@ -255,6 +269,67 @@ const server = http.createServer((req, res) => {
       res.writeHead(500, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ ok: false, error: err.message }));
     }
+    return;
+  }
+
+  // API: Upload Background
+  if (url.pathname === "/api/upload-background" && req.method === "POST") {
+    let body = [];
+    let size = 0;
+    const MAX_SIZE = 8 * 1024 * 1024;
+
+    req.on("data", chunk => {
+      size += chunk.length;
+      if (size > MAX_SIZE) {
+        req.destroy();
+        return;
+      }
+      body.push(chunk);
+    });
+
+    req.on("end", () => {
+      if (size > MAX_SIZE) {
+        res.writeHead(413, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: false, error: "File terlalu besar (maks 8MB)" }));
+        addLog("Upload gambar ditolak: ukuran melebihi 8MB", "warn");
+        return;
+      }
+      try {
+        const { filename, dataBase64, mimeType, positionX, positionY } = JSON.parse(Buffer.concat(body).toString());
+
+        const ALLOWED_MIME = {
+          "image/jpeg": ".jpg",
+          "image/png": ".png",
+          "image/webp": ".webp",
+        };
+        const ext = ALLOWED_MIME[mimeType];
+        if (!ext) throw new Error(`Tipe file tidak didukung: ${mimeType}`);
+
+        const ASSETS_DIR = path.join(__dirname, "assets");
+        if (!fs.existsSync(ASSETS_DIR)) fs.mkdirSync(ASSETS_DIR);
+
+        const savedFilename = `mousepad-bg${ext}`;
+        const savedPath = path.join(ASSETS_DIR, savedFilename);
+        const buffer = Buffer.from(dataBase64, "base64");
+        fs.writeFileSync(savedPath, buffer);
+
+        config.mousepad_image = `/assets/${savedFilename}`;
+        if (positionX !== undefined) config.mousepad_position_x = Number(positionX);
+        if (positionY !== undefined) config.mousepad_position_y = Number(positionY);
+        fs.writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2), "utf8");
+
+        addLog(`Gambar mousepad diganti: ${savedFilename} (${(size / 1024).toFixed(0)} KB)`, "info");
+
+        broadcast({ type: "config-update", mousepad_image: config.mousepad_image, mousepad_position_x: config.mousepad_position_x, mousepad_position_y: config.mousepad_position_y });
+
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: true, path: config.mousepad_image }));
+      } catch (err) {
+        addLog(`Gagal upload gambar: ${err.message}`, "error");
+        res.writeHead(400, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
     return;
   }
 
