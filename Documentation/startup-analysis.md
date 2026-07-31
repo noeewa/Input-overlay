@@ -312,3 +312,35 @@ Untuk memperbaiki mekanisme startup, lakukan perubahan berikut:
 3. **SEDANG**: Tambah admin check dan warning.
 4. **SEDANG**: Hapus `pause` dari versi startup otomatis.
 5. **RENDAH**: Gunakan full path untuk node.exe.
+
+---
+
+## Perbaikan yang Dilakukan
+
+Perbaikan berikut telah diterapkan ke kode sumber untuk mengatasi masalah startup:
+
+### 1. `server.js` - Tangani error uIOhook tanpa crash server
+
+- `startCapture()` sekarang menangani error secara lokal dan tidak melempar error ke `main().catch()`.
+- Jika `uIOhook.start()` gagal, server tetap berjalan dan input capture ditandai sebagai tidak aktif.
+- User masih bisa mengakses Control Panel dan melihat error di log.
+
+### 2. `server.js` - Tambah pengecekan hak administrator
+
+- Fungsi `checkAdmin()` ditambahkan untuk mendeteksi apakah script berjalan dengan hak Administrator di Windows.
+- Jika tidak berjalan sebagai admin, log akan menampilkan peringatan yang jelas.
+- Ini membantu user memahami mengapa input capture gagal.
+
+### 3. `start_input_reader.bat` - Hapus `/B` dari `start`
+
+- Perintah `start "Input Reader" /B node server.js` diubah menjadi `start "Input Reader" node server.js`.
+- Tanpa `/B`, node berjalan di process group terpisah dan tidak ikut mati jika CMD session ditutup.
+
+### 4. `start_input_reader_silent.vbs` - Call node langsung dengan full path
+
+- VBS sekarang memanggil `node.exe` langsung dengan full path, bypassing batch file entirely.
+- Mencoba `C:\Program Files\nodejs\node.exe` dan `C:\Program Files (x86)\nodejs\node.exe`, fallback ke `node` jika tidak ditemukan.
+- Ini mengatasi masalah:
+  - `pause` di batch file yang memblokir hidden CMD
+  - PATH environment yang belum ter-load saat startup Windows
+  - Proses node menjadi child dari CMD session tersembunyi

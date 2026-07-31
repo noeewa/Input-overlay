@@ -32,6 +32,46 @@ const PID_FILE = path.join(__dirname, "input-overlay.pid");
 const OVERLAY_HTML = path.join(__dirname, "input_overlay_custom_mousepad.html");
 const CONTROL_HTML = path.join(__dirname, "control-panel.html");
 
+function checkAdmin() {
+  if (process.platform !== "win32") return true;
+  try {
+    const { execSync } = require("child_process");
+    execSync("net session", { windowsHide: true, stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+if (!checkAdmin()) {
+  console.warn("[!] PERINGATAN: Tidak berjalan sebagai Administrator. uIOhook mungkin gagal menangkap input.");
+} else {
+  console.log("[i] Berjalan sebagai Administrator. Input capture diaktifkan.");
+}
+
+// ---- Cek Hak Administrator (Windows) ----
+function checkAdminWindows() {
+  if (process.platform !== "win32") return null;
+  try {
+    const { execSync } = require("child_process");
+    execSync("net session", { stdio: "ignore", windowsHide: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const IS_ADMIN = checkAdminWindows();
+if (IS_ADMIN === false) {
+  console.warn("=".repeat(60));
+  console.warn("[!] PERINGATAN: Aplikasi TIDAK berjalan sebagai Administrator.");
+  console.warn("    uiohook-napi kemungkinan besar GAGAL menangkap input");
+  console.warn("    keyboard/mouse system-wide di Windows tanpa hak admin.");
+  console.warn("    Solusi: klik kanan start_input_reader.bat > Run as administrator,");
+  console.warn("    atau atur shortcut untuk selalu 'Run as administrator'.");
+  console.warn("=".repeat(60));
+}
+
 // ---- Pemetaan keycode uiohook -> nama tombol overlay ----
 const KEY_NAME_MAP = {
   [UiohookKey[1]]: "1",
@@ -120,8 +160,14 @@ function startCapture() {
     addLog("Input capture dimulai", "info");
     broadcast({ type: "status", running: true });
   } catch (err) {
-    addLog(`Gagal memulai input capture: ${err.message}`, "error");
-    throw err;
+    let hint = "";
+    if (IS_ADMIN === false) {
+      hint = " Kemungkinan besar penyebabnya: aplikasi tidak dijalankan sebagai Administrator.";
+    }
+    addLog(`Gagal memulai input capture: ${err.message}.${hint}`, "error");
+    addLog("Server tetap berjalan, tapi input tidak terdeteksi.", "warn");
+    isRunning = false;
+    broadcast({ type: "status", running: false, error: err.message, needsAdmin: IS_ADMIN === false });
   }
 }
 
@@ -455,12 +501,20 @@ async function main() {
   createPidFile();
   setupInputHandlers();
   addLog("Input Reader dimulai...", "info");
-  startServer();
+
+  try {
+    startServer();
+  } catch (err) {
+    console.error("[!] Fatal: HTTP server gagal start:", err.message);
+    removePidFile();
+    process.exit(1);
+  }
+
   startCapture();
 }
 
 main().catch((err) => {
-  console.error("[!] Fatal error:", err);
+  console.error("[!] Fatal error tak terduga:", err);
   removePidFile();
   process.exit(1);
 });

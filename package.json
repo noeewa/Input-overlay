@@ -10,8 +10,5 @@
   "dependencies": {
     "uiohook-napi": "^1.5.4",
     "ws": "^8.16.0"
-  },
-  "trustedDependencies": [
-    "uiohook-napi"
-  ]
+  }
 }
