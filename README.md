@@ -41,6 +41,7 @@ Input Overlay adalah aplikasi companion yang menampilkan overlay keyboard dan mo
 | `start_input_reader.bat` | Script startup untuk Windows |
 | `stop_input_reader.bat` | Script shutdown untuk Windows |
 | `OBS_ERRORS.md` | Dokumentasi error umum dan troubleshooting |
+| `Documentation/BACKGROUND_PROCESS.md` | Kenapa server jalan sebagai background process, bukan Windows Service |
 
 ## Instalasi
 
@@ -146,12 +147,21 @@ start_input_reader.bat
 Script ini akan:
 - Cek apakah server sudah berjalan (mencegah duplikasi)
 - Jika sudah berjalan, buka Control Panel di browser
-- Jika belum, jalankan `node server.js` dan buka Control Panel
+- Jika belum, jalankan `node server.js` sebagai proses background
+  **tanpa jendela terminal sama sekali**, lalu buka Control Panel
+
+Karena tidak ada jendela `node.exe` yang terlihat, tidak ada "terminal"
+untuk ditutup - server tetap berjalan meski semua jendela CMD terkait
+ditutup. Lihat `Documentation/BACKGROUND_PROCESS.md` untuk alasan
+teknisnya (Session 0 Isolation, kenapa bukan Windows Service).
 
 ### Mematikan
+Karena server tidak terikat jendela manapun, mematikannya **hanya bisa**
+lewat salah satu dari:
 ```cmd
 stop_input_reader.bat
 ```
+atau Task Manager (`node.exe`), atau tombol Stop di Control Panel.
 
 ### Auto-start saat Windows nyala
 Taruh shortcut `start_input_reader_silent.vbs` di folder Startup Windows:

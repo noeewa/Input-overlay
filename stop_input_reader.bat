@@ -1,8 +1,12 @@
 @echo off
 REM stop_input_reader.bat
-REM Menghentikan Input Reader denganGraceful shutdown.
+REM Menghentikan Input Reader dengan graceful shutdown.
+REM Karena server berjalan fully-detached (tanpa console), ini adalah
+REM SATU-SATUNYA cara resmi untuk menghentikannya selain Task Manager.
 
-set PROJECT_DIR=Z:\C. Alternate\Input-overlay
+REM Deteksi folder project secara otomatis (tidak hardcoded)
+set PROJECT_DIR=%~dp0
+if %PROJECT_DIR:~-1%==\ set PROJECT_DIR=%PROJECT_DIR:~0,-1%
 set PID_FILE=%PROJECT_DIR%\input-overlay.pid
 
 if not exist "%PID_FILE%" (

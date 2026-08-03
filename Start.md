@@ -35,8 +35,16 @@ start_input_reader.bat
 Script ini akan:
 - Minta hak Administrator otomatis (jika belum)
 - Cek apakah server sudah berjalan (cek PID file)
-- Jalankan `node server.js` di window terpisah
+- Jalankan `node server.js` sebagai proses background **TANPA jendela
+  terminal sama sekali** (bukan window terpisah yang bisa ditutup)
 - Buka Control Panel di browser
+
+Karena tidak ada jendela `node.exe` yang muncul, **tidak ada "terminal"
+yang bisa ditutup untuk mematikan server**. Menutup jendela CMD
+`start_input_reader.bat` itu sendiri juga aman - server tetap jalan.
+Satu-satunya cara mematikan server adalah `stop_input_reader.bat`,
+Task Manager, atau Control Panel. Detail teknis:
+`Documentation/BACKGROUND_PROCESS.md`.
 
 **Metode manual:**
 ```cmd
@@ -60,9 +68,15 @@ Ukuran rekomendasi: **Width 545, Height 225**.
 
 ## Cara Mematikan
 
+Server berjalan tanpa jendela terminal, jadi **satu-satunya cara resmi**
+untuk menghentikannya:
+
 ```cmd
 stop_input_reader.bat
 ```
+
+Alternatif: Task Manager (cari proses `node.exe`) atau tombol Stop di
+Control Panel.
 
 ## Auto-start saat Windows nyala
 
